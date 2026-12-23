@@ -27,7 +27,7 @@ jobs:
           mkdir -p .
           cat > build.gradle <<'EOF'
           plugins { id 'fabric-loom' version '1.14-SNAPSHOT' }
-          version = '0.1.0'
+          version = '0.1.1'
           base { archivesName = 'handheldcam' }
           dependencies {
               minecraft 'com.mojang:minecraft:1.21.11'
@@ -45,7 +45,7 @@ jobs:
           {
             "schemaVersion": 1,
             "id": "handheldcam",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "name": "Handheld Cam",
             "environment": "client",
             "mixins": ["handheldcam.mixins.json"],
@@ -56,16 +56,17 @@ jobs:
           cat > src/main/resources/handheldcam.mixins.json <<'EOF'
           {
             "required": true,
-            "package": "id.handheldcam",
+            "package": "id.handheldcam.mixin",
             "compatibilityLevel": "JAVA_21",
             "client": ["GameRendererMixin"],
             "injectors": { "defaultRequire": 1 }
           }
           EOF
-          mkdir -p src/main/java/id/handheldcam
-          cat > src/main/java/id/handheldcam/GameRendererMixin.java <<'EOF'
-          package id.handheldcam;
+          mkdir -p src/main/java/id/handheldcam/mixin
+          cat > src/main/java/id/handheldcam/mixin/GameRendererMixin.java <<'EOF'
+          package id.handheldcam.mixin;
 
+          import id.handheldcam.Shake;
           import com.llamalad7.mixinextras.sugar.Local;
           import com.mojang.blaze3d.vertex.PoseStack;
           import com.mojang.math.Axis;
